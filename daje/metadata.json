@@ -1,0 +1,9 @@
+{
+  "name": "다제 (DAJE)",
+  "description": "당신의 재능으로 거래하세요. AI 기반 초개인화 재능 스왑 플랫폼.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
