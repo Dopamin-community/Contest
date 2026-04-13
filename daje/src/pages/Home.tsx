@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { MOCK_POSTS } from '../constants';
 import TalentCard from '../components/TalentCard';
-import { 
-  Bell, Search, MessageCircle, X, MapPin, ShieldCheck, ArrowRight, Star, Award, 
-  Briefcase, GraduationCap, Heart, Calendar, MessageSquare, Plus, ChevronDown, Menu, Camera, Check 
+import {
+  Bell, Search, MessageCircle, X, MapPin, ShieldCheck, ArrowRight, Star, Award,
+  Briefcase, GraduationCap, Heart, Calendar, MessageSquare, Plus, ChevronDown, Menu, Camera, Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { TalentPost } from '../types';
@@ -54,8 +54,8 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const filteredPosts = selectedCategory === '전체' 
-    ? MOCK_POSTS 
+  const filteredPosts = selectedCategory === '전체'
+    ? MOCK_POSTS
     : MOCK_POSTS.filter(post => post.category === selectedCategory);
 
   const tiers = [
@@ -116,7 +116,7 @@ export default function Home() {
       </header>
 
       <section className="mb-4">
-        <div 
+        <div
           ref={scrollRef}
           onMouseDown={handleMouseDown}
           onMouseLeave={handleMouseLeave}
@@ -131,8 +131,8 @@ export default function Home() {
               onClick={() => setSelectedCategory(cat)}
               className={cn(
                 "px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all flex-shrink-0",
-                selectedCategory === cat 
-                  ? 'bg-primary text-black' 
+                selectedCategory === cat
+                  ? 'bg-primary text-black'
                   : theme === 'dark' ? 'bg-surface text-text-muted border border-white/5' : 'bg-gray-100 text-gray-500'
               )}
             >
@@ -161,33 +161,24 @@ export default function Home() {
                 theme === 'dark' ? "bg-[#2A2A2A] border border-white/10" : "bg-white border border-gray-100"
               )}
             >
-              {[
-                { label: '스포츠', icon: '⚽', color: 'text-orange-500' },
-                { label: '음악', icon: '🎸', color: 'text-pink-500' },
-                { label: '자기개발', icon: '📚', color: 'text-blue-500' },
-                { label: '영상편집', icon: '🎬', color: 'text-cyan-500' },
-                { label: '부동산', icon: '🏠', color: 'text-orange-600' },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  onClick={() => {
-                    setShowFabMenu(false);
-                    setShowWriteModal(true);
-                    setWriteType('learn');
-                    setWriteStep(1);
-                    setWriteData({ ...writeData, category: item.label });
-                  }}
-                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-left"
-                >
-                  <span className="text-lg">{item.icon}</span>
-                  <span className="text-sm font-bold">{item.label}</span>
-                </button>
-              ))}
+              <button
+                onClick={() => {
+                  setShowFabMenu(false);
+                  setShowWriteModal(true);
+                  setWriteType('learn');
+                  setWriteStep(1);
+                  setWriteData({ ...writeData, category: '전체' });
+                }}
+                className="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-left"
+              >
+                <span className="text-lg">💡</span>
+                <span className="text-sm font-bold">배우고 싶어요</span>
+              </button>
               <div className={cn("h-px my-2", theme === 'dark' ? "bg-white/10" : "bg-gray-100")} />
-              <button 
-                onClick={() => { 
-                  setShowFabMenu(false); 
-                  setShowWriteModal(true); 
+              <button
+                onClick={() => {
+                  setShowFabMenu(false);
+                  setShowWriteModal(true);
                   setWriteType('share');
                   setWriteStep(1);
                 }}
@@ -195,18 +186,6 @@ export default function Home() {
               >
                 <span className="text-lg">🤝</span>
                 <span className="text-sm font-bold">재능 알려주기</span>
-              </button>
-              <button 
-                onClick={() => { 
-                  setShowFabMenu(false); 
-                  setShowWriteModal(true); 
-                  setWriteType('share');
-                  setWriteStep(1);
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors text-left"
-              >
-                <span className="text-lg">✨</span>
-                <span className="text-sm font-bold">나의 재능</span>
               </button>
             </motion.div>
           )}
@@ -262,7 +241,7 @@ export default function Home() {
                           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" size={18} />
                           <input
                             type="text"
-                            placeholder={writeData.category === '부동산' ? "어떤 매물을 찾으시나요?" : `${writeData.category} 검색`}
+                            placeholder="어떤 재능을 찾으시나요?"
                             value={writeData.searchPerson}
                             onChange={(e) => setWriteData({ ...writeData, searchPerson: e.target.value })}
                             className={cn(
@@ -271,20 +250,19 @@ export default function Home() {
                             )}
                           />
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                          {(writeData.category === '스포츠' ? ['축구', '농구', '야구', '테니스', '수영', '필라테스', '골프'] :
-                            writeData.category === '음악' ? ['피아노', '기타', '드럼', '보컬', '바이올린', '작곡'] :
-                            writeData.category === '부동산' ? ['아파트', '빌라', '오피스텔', '상가', '토지'] :
-                            ['추천 키워드1', '추천 키워드2']
-                          ).map(tag => (
-                            <button
-                              key={tag}
-                              onClick={() => setWriteData({ ...writeData, searchPerson: tag })}
-                              className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs"
-                            >
-                              {tag}
-                            </button>
-                          ))}
+                        <div className="space-y-3">
+                          <p className="text-[11px] text-text-muted font-medium">인기 있는 재능 키워드</p>
+                          <div className="flex flex-wrap gap-2">
+                            {['축구', '피아노', '영상편집', '테니스', '기타', '영어', '디자인', '요리'].map(tag => (
+                              <button
+                                key={tag}
+                                onClick={() => setWriteData({ ...writeData, searchPerson: tag })}
+                                className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs"
+                              >
+                                {tag}
+                              </button>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     )}
@@ -420,7 +398,7 @@ export default function Home() {
                         {writeData.title.length > 0 && writeData.title.length < 6 && (
                           <p className="text-xs text-red-500">6글자 이상 입력해주세요.</p>
                         )}
-                        
+
                         <div className="space-y-4">
                           <p className="font-bold text-sm">나의 재능 (마이페이지)</p>
                           <div className="space-y-3">
@@ -428,7 +406,7 @@ export default function Home() {
                               { name: '피아노', icon: '🎹' },
                               { name: '영상편집', icon: '🎬' }
                             ].map(skill => (
-                              <div 
+                              <div
                                 key={skill.name}
                                 className={cn(
                                   "p-4 rounded-2xl flex items-center justify-between border",
@@ -550,11 +528,11 @@ export default function Home() {
                       (writeStep === 4 && (!writeData.location || !writeData.contact)) ||
                       (writeStep === 5 && !writeData.agreed)
                     )) ||
-                    (writeType === 'share' && (
-                      (writeStep === 1 && writeData.title.length < 6) ||
-                      (writeStep === 2 && (!writeData.location || !writeData.contact)) ||
-                      (writeStep === 3 && !writeData.agreed)
-                    )))
+                      (writeType === 'share' && (
+                        (writeStep === 1 && writeData.title.length < 6) ||
+                        (writeStep === 2 && (!writeData.location || !writeData.contact)) ||
+                        (writeStep === 3 && !writeData.agreed)
+                      )))
                       ? "bg-gray-500/20 text-gray-500"
                       : "bg-primary text-black"
                   )}
@@ -606,14 +584,14 @@ export default function Home() {
               )}
             >
               <div className="w-12 h-1.5 bg-text-muted/20 rounded-full mx-auto mb-8" />
-              
+
               <div className="flex items-center gap-4 mb-6">
                 <button onClick={() => setShowLocationModal(false)} className="text-text-muted">
                   <ArrowRight size={24} className="rotate-180" />
                 </button>
                 <h2 className="text-xl font-bold">위치 설정</h2>
               </div>
-              
+
               <div className="flex gap-2 mb-8">
                 <div className="flex-1 relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" size={18} />
@@ -625,7 +603,7 @@ export default function Home() {
                     className="w-full bg-black/40 py-4 pl-12 pr-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/50"
                   />
                 </div>
-                <button 
+                <button
                   onClick={() => { setShowLocationModal(false); navigate('/map'); }}
                   className="bg-surface p-4 rounded-2xl text-primary"
                 >
@@ -633,7 +611,7 @@ export default function Home() {
                 </button>
               </div>
 
-              <button 
+              <button
                 onClick={() => {
                   setCurrentLocation('위치 상관없음');
                   setShowLocationModal(false);
@@ -646,8 +624,8 @@ export default function Home() {
 
               <div className="space-y-4 max-h-60 overflow-y-auto no-scrollbar">
                 {['강남역', '강남구청', '서초동', '역삼동'].filter(l => l.includes(locationSearch)).map(loc => (
-                  <button 
-                    key={loc} 
+                  <button
+                    key={loc}
                     onClick={() => {
                       setCurrentLocation(loc);
                       setShowLocationModal(false);
@@ -659,7 +637,7 @@ export default function Home() {
                   </button>
                 ))}
                 {locationSearch && !['강남역', '강남구청', '서초동', '역삼동'].some(l => l.includes(locationSearch)) && (
-                  <button 
+                  <button
                     onClick={() => {
                       setCurrentLocation(locationSearch);
                       setShowLocationModal(false);
@@ -698,13 +676,13 @@ export default function Home() {
               <h3 className="text-xl font-bold mb-2">{showConfirm}으로<br />변경하시겠습니까?</h3>
               <p className="text-sm text-text-muted mb-8">해당 동네의 재능 스왑 게시글을<br />불러옵니다.</p>
               <div className="flex gap-3">
-                <button 
+                <button
                   onClick={() => setShowConfirm(null)}
                   className="flex-1 py-4 rounded-2xl font-bold bg-white/5"
                 >
                   취소
                 </button>
-                <button 
+                <button
                   onClick={() => {
                     setCurrentLocation(showConfirm);
                     setShowConfirm(null);
@@ -740,15 +718,15 @@ export default function Home() {
                 theme === 'dark' ? 'bg-surface border border-white/10' : 'bg-white border border-gray-100'
               )}
             >
-              <button 
+              <button
                 onClick={() => setShowTierInfo(false)}
                 className="absolute top-6 right-6 text-text-muted"
               >
                 <X size={24} />
               </button>
-              
+
               <h2 className="text-2xl font-black mb-8 text-center">다제 재능 티어</h2>
-              
+
               <div className="space-y-6">
                 {tiers.map((tier) => (
                   <div key={tier.name} className="flex items-center gap-5">
@@ -768,7 +746,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <button 
+              <button
                 onClick={() => setShowTierInfo(false)}
                 className="w-full mt-10 toss-button bg-primary text-black"
               >

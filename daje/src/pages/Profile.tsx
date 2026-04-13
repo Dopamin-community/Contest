@@ -15,6 +15,7 @@ export default function Profile() {
   const [addStep, setAddStep] = useState(1);
   const [showSettings, setShowSettings] = useState(false);
   const [showTierInfo, setShowTierInfo] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState<string | null>(null);
   const [selectedSkillTier, setSelectedSkillTier] = useState<string | null>(null);
   const [talentInput, setTalentInput] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -71,9 +72,8 @@ export default function Profile() {
   ]);
 
   const removeSkill = (name: string) => {
-    if (window.confirm(`'${name}' 재능을 삭제하시겠습니까?`)) {
-      setMySkills(mySkills.filter(s => s.name !== name));
-    }
+    setMySkills(mySkills.filter(s => s.name !== name));
+    setShowDeleteConfirm(null);
   };
 
   const tiers = [
@@ -106,7 +106,7 @@ export default function Profile() {
         </div>
       </header>
 
-      <section 
+      <section
         className="flex items-center gap-5 mb-8"
       >
         <div className="relative">
@@ -136,7 +136,7 @@ export default function Profile() {
       </section>
 
       {isCertified && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           className="bg-primary/10 border border-primary/20 p-4 rounded-3xl mb-8 flex items-center justify-center gap-2"
@@ -183,16 +183,16 @@ export default function Profile() {
       <section className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-bold text-lg">나의 재능</h3>
-          <button 
+          <button
             onClick={() => {
               if (mySkills.length >= 3) {
                 alert('나의 재능은 세가지까지만 가능합니다.');
                 return;
               }
-              setShowAdd(true); 
-              setAddStep(1); 
+              setShowAdd(true);
+              setAddStep(1);
               setTalentInput('');
-            }} 
+            }}
             className="text-primary"
           >
             <PlusCircle size={24} />
@@ -200,11 +200,11 @@ export default function Profile() {
         </div>
         <div className="space-y-3">
           {mySkills.map(skill => (
-            <div 
-              key={skill.name} 
+            <div
+              key={skill.name}
               className="relative group"
             >
-              <button 
+              <button
                 onClick={() => {
                   setSelectedSkillTier(skill.tier);
                   setShowTierInfo(true);
@@ -222,12 +222,12 @@ export default function Profile() {
                   <Badge variant="primary" className="px-3">{skill.tier}</Badge>
                 </div>
               </button>
-              <button 
+              <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  removeSkill(skill.name);
+                  setShowDeleteConfirm(skill.name);
                 }}
-                className="absolute -top-2 -right-2 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                className="absolute -top-2 -right-2 bg-red-500 text-white p-1.5 rounded-full shadow-lg z-10"
               >
                 <X size={14} />
               </button>
@@ -240,7 +240,7 @@ export default function Profile() {
       </section>
 
       <section className="mb-8">
-        <button 
+        <button
           onClick={() => navigate('/profile/wishlist')}
           className={cn(
             "w-full p-6 rounded-[32px] flex items-center justify-between transition-all active:scale-[0.98]",
@@ -264,8 +264,8 @@ export default function Profile() {
         <h3 className="font-bold text-lg mb-4">나의 약속</h3>
         <div className="space-y-3">
           {myAppointments.map(item => (
-            <button 
-              key={item.label} 
+            <button
+              key={item.label}
               onClick={() => navigate(item.path)}
               className="w-full text-left toss-card flex items-center justify-between py-4 group"
             >
@@ -458,7 +458,7 @@ export default function Profile() {
 
               <div className="mt-auto pb-safe-bottom space-y-3">
                 {addStep < 3 ? (
-                  <button 
+                  <button
                     className="toss-button bg-primary text-black"
                     onClick={() => setAddStep(addStep + 1)}
                   >
@@ -466,13 +466,13 @@ export default function Profile() {
                   </button>
                 ) : (
                   <>
-                    <button 
+                    <button
                       className="toss-button bg-primary text-black"
                       onClick={() => setShowAdd(false)}
                     >
                       불러오기 및 등록 완료
                     </button>
-                    <button 
+                    <button
                       className="w-full py-4 text-text-muted font-bold text-sm"
                       onClick={() => setShowAdd(false)}
                     >
@@ -506,7 +506,7 @@ export default function Profile() {
             >
               <div className="w-12 h-1.5 bg-text-muted/20 rounded-full mx-auto mb-8" />
               <h2 className="text-xl font-bold mb-8">설정</h2>
-              
+
               <div className="space-y-8">
                 <div className="space-y-4">
                   {['알림 설정', '계정 관리', '개인정보 처리방침', '로그아웃'].map(item => (
@@ -540,19 +540,19 @@ export default function Profile() {
                 theme === 'dark' ? 'bg-surface border border-white/10' : 'bg-white border border-gray-100'
               )}
             >
-              <button 
+              <button
                 onClick={() => setShowTierInfo(false)}
                 className="absolute top-6 right-6 text-text-muted"
               >
                 <X size={24} />
               </button>
-              
+
               <h2 className="text-2xl font-black mb-8 text-center">다제 재능 티어</h2>
-              
+
               <div className="space-y-6">
                 {tiers.map((tier) => (
-                  <div 
-                    key={tier.name} 
+                  <div
+                    key={tier.name}
                     ref={el => tierRefs.current[tier.name] = el}
                     className={cn(
                       "flex items-center gap-5 p-4 rounded-3xl transition-all",
@@ -578,12 +578,58 @@ export default function Profile() {
                 ))}
               </div>
 
-              <button 
+              <button
                 onClick={() => setShowTierInfo(false)}
                 className="w-full mt-10 toss-button bg-primary text-black"
               >
                 확인했어요
               </button>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {showDeleteConfirm && (
+          <div className="fixed inset-0 z-[150] flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowDeleteConfirm(null)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              className={cn(
+                "relative w-full max-w-sm rounded-[40px] p-8 shadow-2xl text-center",
+                theme === 'dark' ? 'bg-surface border border-white/10' : 'bg-white border border-gray-100'
+              )}
+            >
+              <div className="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <X size={32} />
+              </div>
+              <h2 className="text-xl font-bold mb-2">{showDeleteConfirm}을 삭제하시겠습니까?</h2>
+              <p className="text-sm text-text-muted mb-8">리뷰는 그대로 남아있습니다.</p>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowDeleteConfirm(null)}
+                  className={cn(
+                    "flex-1 py-4 rounded-2xl font-bold",
+                    theme === 'dark' ? "bg-white/5" : "bg-gray-100"
+                  )}
+                >
+                  취소
+                </button>
+                <button
+                  onClick={() => removeSkill(showDeleteConfirm)}
+                  className="flex-1 py-4 rounded-2xl bg-red-500 text-white font-bold"
+                >
+                  삭제하기
+                </button>
+              </div>
             </motion.div>
           </div>
         )}
